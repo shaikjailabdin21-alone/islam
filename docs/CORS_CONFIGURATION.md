@@ -1,0 +1,5 @@
+# CORS configuration
+
+The Express app uses one CORS middleware from `backend/src/config/cors.js`. `CLIENT_URL` is a comma-separated exact-origin allowlist; the default development origin is `http://localhost:5173`. Credentialed requests are enabled, with explicit methods and headers. `OPTIONS *` is handled by the same middleware. Disallowed origins receive JSON 403 errors. Never use a wildcard origin with credentials.
+
+During local Vite development, the frontend uses the same-origin `/api` path and Vite proxies it to `http://127.0.0.1:5000`. This avoids browser CORS checks for local, loopback, and LAN frontend addresses. Set `VITE_API_BASE_URL` only when the frontend needs to call a separately hosted API directly; in that case, configure that frontend's exact origin in `CLIENT_URL`. Axios keeps credentials enabled. For cross-site production sessions set `COOKIE_SAME_SITE=none` with `COOKIE_SECURE=true`, terminate HTTPS at the proxy, and configure the deployed frontend origin exactly in `CLIENT_URL`.
