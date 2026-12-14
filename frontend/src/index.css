@@ -106,3 +106,46 @@ body{background:#f7faf7;color:#203b2d}
 .more-menu a:hover{background:#eff6f0}
 body::before{color:#2d7048;opacity:.035;text-shadow:0 0 24px rgba(45,112,72,.12),0 0 70px rgba(45,112,72,.06)}
 @media(max-width:800px){.nav nav.open{background:#fff}.side-toggle{background:#fff}}
+/* Green interaction states while browsing Surahs and Juz */
+.app-sidebar a:focus-visible,.nav a:focus-visible,.surah-card:focus-visible,.juz-card:focus-visible,.surah-ayah-row:focus-visible{outline:2px solid #2d7048;outline-offset:2px}
+.juz-card:hover,.juz-grid a:hover,.surah-card:hover,.surahs-index-grid a:hover{border-color:#79a88a;background:#f4faf5}
+.app-sidebar a:active,.nav nav a:active,.reading-crumb-back:active{color:#1e5b38;background:#e3f1e6}
+.app-sidebar a.active,.nav nav a.active,.filter-card a.active,.dashboard-side .filter-card button.active{color:#246442;background:#e8f3ea;border-color:#c9e0cf}
+.surah-ayah-row:hover{border-color:#79a88a;background:#f4faf5}
+/* Open/selected section uses the same green state across navigation and readers. */
+.reading-crumb-current,[aria-current="page"],details[open]>summary{color:#246442!important;background-color:#e8f3ea!important;border-color:#c9e0cf!important}
+.nav nav a[aria-current="page"],.app-sidebar a[aria-current="page"]{color:#246442!important;background:#e8f3ea!important;border-color:#c9e0cf!important}
+.surah-card[aria-current="page"],.juz-card[aria-current="page"],.surah-ayah-row[aria-current="page"]{background:#e8f3ea!important;border-color:#79a88a!important;color:#246442!important}
+.reading-crumb-current,.reading-crumb-current *,.app-sidebar a.active,.app-sidebar a.active *,.nav a.active,.nav a.active *,.filter-card .active,.filter-card .active *,.dashboard-side button.active,.dashboard-side button.active *{color:#246442!important}
+/* Final site-wide override for legacy brown and gold accents. */
+.brand b,.text-link,.dark,.coverage button,.ayah-content summary,.ayah-content h3,.ayah-translation strong,.ayah-translation small a,.text-attribution a,footer a,.nav nav a:hover,.nav-more:hover,.nav-tool:hover{color:#2d7048!important}
+.surah-card:hover,.juz-card:hover,.surah-grid a:hover,.juz-grid a:hover{border-color:#79a88a!important}
+.hero:after{background-image:linear-gradient(30deg,transparent 47%,#b9dec3 48%,#b9dec3 49%,transparent 50%),linear-gradient(150deg,transparent 47%,#b9dec3 48%,#b9dec3 49%,transparent 50%)}
+.hero-seal,.brand-mark{border-color:#8bb49a}
+.hero-seal:before,.hero-seal:after{border-color:#8bb49a}
+.verse-marker{border-color:#8bb49a!important;color:#2d7048!important}
+/* Surah and Juz readers: enforce the green and white palette. */
+.surah-page .surah-ayah-row,.juz-page .juz-ayah-card,.juz-page .juz-verses{background:#fff!important;border-color:#dce9df!important;color:#244735!important}
+.surah-page .surah-ayah-row:hover,.juz-page .juz-ayah-card:hover{background:#f4faf5!important;border-color:#79a88a!important}
+.surah-page .surah-ayah-row p,.juz-page .juz-ayah-card .verse-text,.surah-page .ayah-detail-ar{color:#24583b!important}
+.surah-page .ayah-translation,.juz-page .ayah-translation{color:#40594a!important}
+.surah-page .ayah-translation strong,.juz-page .ayah-translation strong,.surah-page .ayah-translation small a,.juz-page .ayah-translation small a{color:#2d7048!important}
+.surah-page .reading-crumb-back,.surah-page .reading-crumb-current,.juz-page .reading-crumb-back,.juz-page .reading-crumb-current{background:#eff6f0!important;border-color:#d5e6d9!important;color:#246442!important}
+.surah-page .verse-marker,.juz-page .verse-marker{background:#f4faf5!important;border-color:#8bb49a!important;color:#2d7048!important}
+.juz-page .juz-start,.surah-page .ayah-row-juz{color:#52735d!important}
+/* Exact requested palette, scoped to Juz and Surah browsing/reading pages. */
+.juz-page,.juz-catalog-page,.surah-page,.explore-page:has(.surah-grid){--quran-green:#16834a;--quran-dark-green:#0b3d2e;--quran-light-green:#e8f5ec;--quran-white:#fff;--quran-secondary:#f5faf6;--quran-text:#1f2937;background:var(--quran-white);color:var(--quran-text)}
+.juz-page h1,.juz-catalog-page h1,.surah-page h1,.juz-catalog-page .juz-card b,.explore-page:has(.surah-grid) .surah-name b{color:var(--quran-dark-green)!important}
+.juz-page .juz-ayah-card,.surah-page .surah-ayah-row,.surah-page .ayah-result{background:var(--quran-white)!important;border-color:#d6e8dc!important;color:var(--quran-text)!important}
+.juz-page .juz-ayah-card:hover,.surah-page .surah-ayah-row:hover,.juz-catalog-page .juz-card:hover,.explore-page:has(.surah-grid) .surah-card:hover{background:var(--quran-secondary)!important;border-color:var(--quran-green)!important}
+.juz-page .juz-ayah-card .verse-text,.surah-page .surah-ayah-row p,.surah-page .ayah-detail-ar,.juz-page .verse-text{color:var(--quran-dark-green)!important}
+.juz-page .ayah-translation,.surah-page .ayah-translation,.surah-page>p{color:var(--quran-text)!important}
+.juz-page .reading-crumb-back,.juz-page .reading-crumb-current,.surah-page .reading-crumb-back,.surah-page .reading-crumb-current{background:var(--quran-light-green)!important;border-color:#c3dfcd!important;color:var(--quran-dark-green)!important}
+.juz-page .verse-marker,.surah-page .verse-marker{background:var(--quran-light-green)!important;border-color:var(--quran-green)!important;color:var(--quran-dark-green)!important}
+.juz-catalog-page .juz-card,.explore-page:has(.surah-grid) .surah-card{background:var(--quran-white)!important;border-color:#d6e8dc!important;color:var(--quran-text)!important}
+.juz-catalog-page .juz-card span,.juz-page .juz-start,.surah-page .ayah-row-juz{color:#486353!important}
+.juz-catalog-page .juz-open,.juz-page .text-attribution a,.surah-page .text-attribution a{color:var(--quran-green)!important}
+.juz-page .button,.juz-catalog-page .button,.surah-page .button,.juz-page button,.surah-page button{background:var(--quran-green);border-color:var(--quran-green);color:var(--quran-white)}
+.juz-page .button:hover,.juz-catalog-page .button:hover,.surah-page .button:hover,.juz-page button:hover,.surah-page button:hover{background:var(--quran-dark-green);border-color:var(--quran-dark-green)}
+.juz-page .notice,.surah-page .notice{background:var(--quran-secondary);border-color:#d6e8dc;color:var(--quran-text)}
+.juz-page :focus-visible,.juz-catalog-page :focus-visible,.surah-page :focus-visible,.explore-page:has(.surah-grid) :focus-visible{outline-color:var(--quran-green)}
