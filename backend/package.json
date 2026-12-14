@@ -8,7 +8,11 @@
     "start": "node src/server.js",
     "import:quran": "node src/scripts/import-quran-xml.js",
     "test": "node --test",
-    "import:translations": "node src/scripts/import-translations.js"
+    "import:translations": "node src/scripts/import-translations.js",
+    "import:quranenc": "node src/scripts/import-quranenc.js",
+    "publish:translations": "node src/scripts/publish-translations.js",
+    "verify:translations": "node src/scripts/verify-translations.js",
+    "seed:languages": "node src/scripts/seed-languages.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

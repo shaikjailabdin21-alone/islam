@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import app from './app.js';
 import { connectDatabase } from './config/db.js';
+import { ensureLanguagesSeeded } from './models/Language.js';
 
 const port = Number(process.env.PORT || 5000);
 const host = process.env.HOST || '127.0.0.1';
@@ -10,8 +11,11 @@ server.on('error', (error) => {
   process.exitCode = 1;
 });
 
-connectDatabase().then(() => {
+connectDatabase().then(async () => {
   console.log('MongoDB connected sucessfully port 5000.');
+  await ensureLanguagesSeeded().catch((err) => {
+    console.warn(`Language seed skipped: ${err.message}`);
+  });
 }).catch((error) => {
   // Keep health and language endpoints available so the API can report a useful
   // degraded status while MongoDB is being installed or started.

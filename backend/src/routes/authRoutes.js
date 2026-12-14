@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import User from '../models/User.js';
+import { SUPPORTED_LANGUAGE_CODES } from '../constants/languages.js';
 import { HttpError, ok } from '../utils/errors.js';
 import { requireUser } from '../middleware/auth.js';
 
@@ -38,8 +39,8 @@ router.get('/me', requireUser, (req, res) => ok(res, safeUser(req.user)));
 router.patch('/preferences', requireUser, async (req, res, next) => {
   try {
     const preferences = z.object({
-      preferredLanguage: z.enum(['en', 'te', 'ta', 'ml', 'hi', 'ur']).optional(),
-      preferredContentLanguage: z.enum(['en', 'te', 'ta', 'ml', 'hi', 'ur']).optional(),
+      preferredLanguage: z.enum(SUPPORTED_LANGUAGE_CODES).optional(),
+      preferredContentLanguage: z.enum(SUPPORTED_LANGUAGE_CODES).optional(),
     }).refine((value) => Object.keys(value).length > 0, 'Provide at least one language preference').parse(req.body);
     Object.assign(req.user, preferences);
     await req.user.save();

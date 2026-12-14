@@ -26,7 +26,7 @@ app.use('/api', (req, res, next) => {
   if (mongoose.connection.readyState === 1) return next();
   // Let unknown paths reach the JSON 404 handler even while MongoDB is down.
   // Known API families still report the degraded database state.
-  const knownApiPath = /^\/(?:surahs|juz|ayah|translations|meanings|word-by-word|tafsir|explanations|context|audio|translation-audio|content)(?:\/|$)/.test(req.path);
+  const knownApiPath = /^\/(?:surahs|juz|ayah|ayahs|translations|meanings|word-by-word|tafsir|explanations|context|audio|translation-audio|content)(?:\/|$)/.test(req.path);
   if (!knownApiPath) return next();
   return res.status(503).json({
     success: false,
