@@ -167,3 +167,11 @@ body::before{color:#2d7048;opacity:.035;text-shadow:0 0 24px rgba(45,112,72,.12)
 .ayah-translation[lang="hi"]{font-family:'Noto Sans Devanagari','DM Sans',sans-serif}
 .ayah-translation[lang="kn"]{font-family:'Noto Sans Kannada','DM Sans',sans-serif}
 .translation-unavailable{text-align:start}
+/* Site-wide serene Madinah (Al-Masjid an-Nabawi) background across all pages */
+body{background-color:#f7faf7}
+body::after{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(180deg,rgba(247,250,247,.66),rgba(245,250,246,.76)),url('/madinah-bg.jpg');background-size:cover;background-position:center center;background-repeat:no-repeat}
+.app-main,.explore-page,.surah-page,.juz-page,.juz-catalog-page,.not-found{background:transparent!important}
+.hero{background:linear-gradient(135deg,rgba(22,74,46,.84),rgba(35,100,66,.76)),url('/madinah-bg.jpg') center/cover no-repeat}
+.home-explore{background:rgba(239,246,240,.72)}
+.nav,footer,.app-sidebar{background:rgba(255,255,255,.92);backdrop-filter:blur(6px)}
+.surah-page .surah-ayah-row,.juz-page .juz-ayah-card,.juz-page .juz-verses,.surah-page .ayah-result,.juz-catalog-page .juz-card,.explore-page:has(.surah-grid) .surah-card,.search-ayah-card,.filter-card,.surah-card,.juz-card,.ayah-result,.search-box{background:rgba(255,255,255,.92)!important}
