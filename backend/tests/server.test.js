@@ -23,6 +23,14 @@ test('GET /health and GET /api/health return JSON 200 including behind reverse p
   const { address, port } = server.address();
   assert.equal(address, '0.0.0.0');
 
+  const rootRes = await fetch(`http://127.0.0.1:${port}/`);
+  assert.equal(rootRes.status, 200);
+  assert.deepEqual(await rootRes.json(), {
+    success: true,
+    message: 'QuranVerse API is running successfully!',
+    status: 'OK',
+  });
+
   for (const endpoint of ['/health', '/api/health']) {
     const res = await fetch(`http://127.0.0.1:${port}${endpoint}`, {
       headers: { 'X-Forwarded-For': '203.0.113.10' },
@@ -84,6 +92,14 @@ test('src/server.js binds to 0.0.0.0 on process.env.PORT and answers /health', a
       clearTimeout(timer);
       reject(new Error(`Server exited prematurely with code ${code}. stdout=${stdout} stderr=${stderr}`));
     });
+  });
+
+  const rootRes = await fetch(`http://127.0.0.1:${testPort}/`);
+  assert.equal(rootRes.status, 200);
+  assert.deepEqual(await rootRes.json(), {
+    success: true,
+    message: 'QuranVerse API is running successfully!',
+    status: 'OK',
   });
 
   const healthRes = await fetch(`http://127.0.0.1:${testPort}/health`);

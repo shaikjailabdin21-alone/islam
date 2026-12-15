@@ -16,6 +16,13 @@ app.set('trust proxy', 1);
 app.use(helmet());
 app.use(corsMiddleware);
 app.options('*', corsMiddleware);
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'QuranVerse API is running successfully!',
+    status: 'OK',
+  });
+});
 app.get('/health', healthHandler);
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
