@@ -9,7 +9,12 @@ import { requireUser } from '../middleware/auth.js';
 
 const router = Router();
 const credentials = z.object({ email: z.string().email().max(254).transform((v) => v.toLowerCase()), password: z.string().min(10).max(128) });
-const cookieOptions = () => ({ httpOnly: true, secure: process.env.COOKIE_SECURE === 'true', sameSite: process.env.COOKIE_SAME_SITE || 'lax', path: '/', maxAge: 7 * 24 * 60 * 60 * 1000 });
+const isProduction = process.env.NODE_ENV === 'production';
+const cookieOptions = () => {
+  const secure = process.env.COOKIE_SECURE != null ? process.env.COOKIE_SECURE === 'true' : isProduction;
+  const sameSite = process.env.COOKIE_SAME_SITE || (isProduction ? 'none' : 'lax');
+  return { httpOnly: true, secure, sameSite, path: '/', maxAge: 7 * 24 * 60 * 60 * 1000 };
+};
 function setSession(res, user) {
   if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) throw new HttpError(500, 'Authentication is not configured.', 'AUTH_NOT_CONFIGURED');
   const token = jwt.sign({}, process.env.JWT_SECRET, { subject: user.id, expiresIn: process.env.JWT_EXPIRES_IN || '7d' });

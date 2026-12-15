@@ -10,7 +10,7 @@ const api = axios.create({
   baseURL: resolveApiBaseUrl(),
   withCredentials: true,
   headers: { 'Content-Type': 'application/json' },
-  timeout: 30000,
+  timeout: 60000,
 });
 
 export default api;

@@ -48,3 +48,23 @@ test('unknown API routes return consistent JSON 404', async (t) => {
   assert.equal(response.status, 404);
   assert.equal((await response.json()).error.code, 'NOT_FOUND');
 });
+
+test('CORS permits Netlify production and deploy-preview origins with credentials', async (t) => {
+  const server = app.listen(0);
+  t.after(() => { server.closeAllConnections(); server.close(); });
+  await new Promise((resolve, reject) => { server.once('listening', resolve); server.once('error', reject); });
+  const { port } = server.address();
+  for (const origin of ['https://quranverse-30.netlify.app', 'https://deploy-preview-42--quranverse-30.netlify.app']) {
+    const preflight = await fetch(`http://127.0.0.1:${port}/api/surahs`, {
+      method: 'OPTIONS',
+      headers: { Origin: origin, 'Access-Control-Request-Method': 'GET', 'Access-Control-Request-Headers': 'content-type' },
+    });
+    assert.equal(preflight.status, 204);
+    assert.equal(preflight.headers.get('access-control-allow-origin'), origin);
+    assert.equal(preflight.headers.get('access-control-allow-credentials'), 'true');
+
+    const response = await fetch(`http://127.0.0.1:${port}/api/surahs`, { headers: { Origin: origin } });
+    assert.equal(response.headers.get('access-control-allow-origin'), origin);
+    assert.equal(response.headers.get('access-control-allow-credentials'), 'true');
+  }
+});

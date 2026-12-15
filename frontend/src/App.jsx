@@ -384,15 +384,36 @@ function Explore() {
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [reload, setReload] = useState(0);
   const [tab] = useState('surahs');
 
   useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError('');
     api
       .get('/surahs')
-      .then((r) => setSurahs(r.data.data || []))
-      .catch((e) => setError(e.response?.data?.message || 'Could not load Quran catalog. Check the API connection.'))
-      .finally(() => setLoading(false));
-  }, []);
+      .then((r) => {
+        if (!Array.isArray(r.data?.data)) throw new Error('The Quran catalog response was invalid.');
+        if (active) setSurahs(r.data.data);
+      })
+      .catch((e) => {
+        if (active) {
+          setError(
+            e.response?.data?.message ||
+              (e.code === 'ERR_NETWORK'
+                ? 'Could not load Quran catalog. Check the API connection or CORS settings.'
+                : e.message || 'Could not load Quran catalog. Check the API connection.'),
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [reload]);
 
   const filtered = surahs.filter((s) => `${s.number} ${s.arabicName} ${s.transliteration || ''}`.toLowerCase().includes(query.toLowerCase()));
 
@@ -425,17 +446,7 @@ function Explore() {
               ) : error ? (
                 <div className="notice error">
                   <p>{error}</p>
-                  <button
-                    onClick={() => {
-                      setLoading(true);
-                      setError('');
-                      api
-                        .get('/surahs')
-                        .then((r) => setSurahs(r.data.data || []))
-                        .catch((e) => setError(e.response?.data?.message || 'Could not load Quran catalog.'))
-                        .finally(() => setLoading(false));
-                    }}
-                  >
+                  <button onClick={() => setReload((v) => v + 1)}>
                     Try again
                   </button>
                 </div>

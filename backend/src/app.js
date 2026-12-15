@@ -13,7 +13,7 @@ import mongoose from 'mongoose';
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
-app.use(helmet());
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(corsMiddleware);
 app.options('*', corsMiddleware);
 app.get('/', (_req, res) => {
