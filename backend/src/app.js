@@ -7,13 +7,16 @@ import corsMiddleware from './config/cors.js';
 import { publicRoutes } from './routes/publicRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import { errorHandler, notFound } from './utils/errors.js';
+import { healthHandler } from './utils/health.js';
 import mongoose from 'mongoose';
 
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1);
 app.use(helmet());
 app.use(corsMiddleware);
 app.options('*', corsMiddleware);
+app.get('/health', healthHandler);
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
 app.use((req, _res, next) => { req.requestStartedAt = Date.now(); next(); });

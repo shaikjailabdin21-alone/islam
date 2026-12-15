@@ -3,16 +3,20 @@ import app from './app.js';
 import { connectDatabase } from './config/db.js';
 import { ensureLanguagesSeeded } from './models/Language.js';
 
-const port = Number(process.env.PORT || 5000);
-const host = process.env.HOST || '127.0.0.1';
-const server = app.listen(port, host, () => console.log(`QuranVerse API listening on http://${host}:${port}`));
+const PORT = process.env.PORT || 5000;
+const HOST = '0.0.0.0';
+
+const server = app.listen(PORT, HOST, () => {
+  console.log(`QuranVerse API listening on http://${HOST}:${PORT}`);
+});
+
 server.on('error', (error) => {
-  console.error(`API server failed to listen on ${host}:${port}: ${error.message}`);
+  console.error(`API server failed to listen on ${HOST}:${PORT}: ${error.message}`);
   process.exitCode = 1;
 });
 
 connectDatabase().then(async () => {
-  console.log('MongoDB connected sucessfully port 5000.');
+  console.log(`MongoDB connected successfully (API port ${PORT}).`);
   await ensureLanguagesSeeded().catch((err) => {
     console.warn(`Language seed skipped: ${err.message}`);
   });
@@ -24,6 +28,7 @@ connectDatabase().then(async () => {
 });
 
 function shutdown() {
+  server.closeIdleConnections?.();
   server.close(() => process.exit(0));
 }
 process.on('SIGINT', shutdown);

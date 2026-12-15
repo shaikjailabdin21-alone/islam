@@ -19,14 +19,12 @@ import {
   searchAyahsAndTranslations,
 } from '../services/translationService.js';
 import { HttpError, ok } from '../utils/errors.js';
+import { healthHandler } from '../utils/health.js';
 
 export const languages = SUPPORTED_LANGUAGES.map(({ code, name, direction }) => ({ code, name, direction }));
 export const publicRoutes = Router();
 
-publicRoutes.get('/health', (_req, res) => {
-  const database = mongoose.connection.readyState === 1 ? 'connected' : 'disconnected';
-  ok(res, { status: database === 'connected' ? 'ok' : 'degraded', database });
-});
+publicRoutes.get('/health', healthHandler);
 
 publicRoutes.get('/languages', async (_req, res, next) => {
   try {
