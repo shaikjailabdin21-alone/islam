@@ -19,6 +19,7 @@ import {
   Info,
 } from 'lucide-react';
 import api from './services/api';
+import { extractCatalogList, formatApiError } from './utils/apiResponse';
 import { AyahDisplay, LanguageSelector } from './components/AyahContent';
 import { isSupportedLanguage, languages } from './utils/languages';
 import { translate } from './utils/i18n';
@@ -394,17 +395,12 @@ function Explore() {
     api
       .get('/surahs')
       .then((r) => {
-        if (!Array.isArray(r.data?.data)) throw new Error('The Quran catalog response was invalid.');
-        if (active) setSurahs(r.data.data);
+        const list = extractCatalogList(r, 'surahs', 'The Quran catalog response was invalid.');
+        if (active) setSurahs(list);
       })
       .catch((e) => {
         if (active) {
-          setError(
-            e.response?.data?.message ||
-              (e.code === 'ERR_NETWORK'
-                ? 'Could not load Quran catalog. Check the API connection or CORS settings.'
-                : e.message || 'Could not load Quran catalog. Check the API connection.'),
-          );
+          setError(formatApiError(e, 'Could not load Quran catalog.'));
         }
       })
       .finally(() => {
@@ -513,11 +509,11 @@ function Juz() {
     api
       .get('/juz')
       .then((r) => {
-        if (!Array.isArray(r.data?.data)) throw new Error('The Juz catalog response was invalid.');
-        if (active) setJuz(r.data.data);
+        const list = extractCatalogList(r, 'juz', 'The Juz catalog response was invalid.');
+        if (active) setJuz(list);
       })
       .catch((e) => {
-        if (active) setError(e.response?.data?.message || e.message || 'Unable to load Juz catalog.');
+        if (active) setError(formatApiError(e, 'Unable to load Juz catalog.'));
       })
       .finally(() => {
         if (active) setLoading(false);
